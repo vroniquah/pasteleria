@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pastelería Mil Sabores</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="img/images.png">
+</head>
+<body>
+
+  <section class="hero" id="inicio">
+    <h1>🎂 Pastelería Mil Sabores 🎂</h1>
+    <p>Celebrando 50 años de dulzura y tradición en Chile</p>
+  </section>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="catalogo.html" target="_blank">Catálogo</a>
+    <a href="#registro">Registro</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <div class="text-center">
+    <button id="abrirCarrito">🛒 Ver Carrito</button>
+  </div>
+
+  <aside id="carrito" class="oculto">
+    <button id="cerrarCarrito">✖</button>
+    <h2>🛒 Carrito</h2>
+    <div id="items"></div>
+    <button onclick="carrito = []; renderCarrito()">Vaciar carrito</button>
+  </aside>
+  <button onclick="finalizarCompra()">Finalizar compra</button>
+
+  <section class="catalogo" id="catalogo">
+    <div class="producto">
+      <img src="img/chocolate.jpg" alt="Torta de Chocolate">
+      <h3>Torta Cuadrada de Chocolate</h3>
+      <p>$45.000</p>
+      <button onclick="agregarAlCarrito('Torta de Chocolate', 45000)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <img src="img/torta-frutas.jpg" alt="Torta de Frutas">
+      <h3>Torta Cuadrada de Frutas</h3>
+      <p>$50.000</p>
+      <button onclick="agregarAlCarrito('Torta de Frutas', 50000)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="img/torta-vainilla.jpg" alt="Torta de Vainilla">
+      <h3>Torta Circular de Vainilla</h3>
+      <p>$40.000</p>
+      <button onclick="agregarAlCarrito('Torta de Vainilla', 40000)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <img src="img/torta-manjar.webp" alt="Torta de Manjar">
+      <h3>Torta Circular de Manjar</h3>
+      <p>$42.000</p>
+      <button onclick="agregarAlCarrito('Torta de Manjar', 42000)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="img/Mousse-chocolate.jpg" alt="Mousse de Chocolate">
+      <h3>Mousse de Chocolate</h3>
+      <p>$5.000</p>
+      <button onclick="agregarAlCarrito('Mousse de Chocolate', 5000)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <img src="img/tiramisu.webp" alt="Tiramisú">
+      <h3>Tiramisú Clásico</h3>
+      <p>$5.500</p>
+      <button onclick="agregarAlCarrito('Tiramisú Clásico', 5500)">Agregar al carrito</button>
+    </div>
+  </section>
+
+    <section class="registro" id="registro">
+    <h2>Registro de Usuario</h2>
+    <form id="formRegistro">
+      <label>Nombre:</label>
+      <input type="text" id="nombre" required><br>
+
+      <label>Correo:</label>
+      <input type="email" id="correo" required><br>
+
+      <label>Edad:</label>
+      <input type="number" id="edad" min="1" required><br>
+
+      <label>Código Promocional:</label>
+      <input type="text" id="codigo"><br>
+
+      <button type="submit">Registrarse</button>
+    </form>
+    <p id="beneficio"></p>
+  </section>
+
+  <footer id="contacto" class="text-center p-4">
+    <p>📍 Dirección: Av. Dulzura 123, Santiago, Chile</p>
+    <p>📞 Teléfono: +56 2 1234 5678</p>
+    <p>📧 Correo: contacto@milSabores.cl</p>
+    <p>© 2025 Pastelería Mil Sabores</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
