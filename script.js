@@ -112,3 +112,55 @@ function finalizarCompra() {
   carrito = [];
   renderCarrito();
 }
+
+document.getElementById("formEnvio").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const codigo = document.getElementById("codigoEnvio").value.trim();
+  const fecha = document.getElementById("fechaEntrega").value;
+  let resultado = "";
+
+  if (!codigo) {
+    resultado = "❌ Por favor, ingresa tu código de seguimiento.";
+  } else {
+    resultado = `📦 El pedido con código <b>${codigo}</b> está en tránsito. 
+    🚚 Fecha estimada de entrega: <b>${fecha || "pendiente de elegir"}</b>`;
+  }
+
+  document.getElementById("resultadoEnvio").innerHTML = resultado;
+});
+
+function compartir(red) {
+  let url = encodeURIComponent("https://mi-pasteleria.com/catalogo");
+  let texto = encodeURIComponent("Mira estas deliciosas tortas 🍰😍");
+
+  let link = "";
+  if (red === "facebook") {
+    link = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+  } else if (red === "twitter") {
+    link = `https://twitter.com/intent/tweet?text=${texto}&url=${url}`;
+  } else if (red === "whatsapp") {
+    link = `https://wa.me/?text=${texto} ${url}`;
+  }
+
+  window.open(link, "_blank");
+}
+
+function mostrarRecomendaciones() {
+  const lista = document.getElementById("listaRecomendaciones");
+  lista.innerHTML = ""; 
+
+  const recomendaciones = [
+    "Torta de Chocolate con Avellanas",
+    "Cheesecake de Frutilla",
+    "Brownies Sin Azúcar",
+    "Torta Vegana de Zanahoria"
+  ];
+
+  recomendaciones.forEach(prod => {
+    let li = document.createElement("li");
+    li.textContent = `👉 ${prod}`;
+    lista.appendChild(li);
+  });
+}
+

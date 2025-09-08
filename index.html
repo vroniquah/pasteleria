@@ -27,13 +27,69 @@
     <button id="abrirCarrito">🛒 Ver Carrito</button>
   </div>
 
+   <section id="envios" class="seccion">
+    <h2>Gestión de Envíos</h2>
+    <p>Ofrecemos seguimiento de envíos en tiempo real y la posibilidad de elegir tu fecha de entrega preferida.</p>
+
+    <button onclick="finalizarCompra()">Finalizar compra</button>
+
+    <form id="formEnvio">
+      <label for="codigoEnvio">Código de Seguimiento:</label>
+      <input type="text" id="codigoEnvio" placeholder="Ej: ABC123">
+
+      <label for="fechaEntrega">Selecciona tu fecha de entrega:</label>
+      <input type="date" id="fechaEntrega">
+
+      <button type="submit">Consultar Envío</button>
+    </form>
+
+    <div id="resultadoEnvio"></div>
+  </section>
+
   <aside id="carrito" class="oculto">
     <button id="cerrarCarrito">✖</button>
     <h2>🛒 Carrito</h2>
     <div id="items"></div>
     <button onclick="carrito = []; renderCarrito()">Vaciar carrito</button>
   </aside>
-  <button onclick="finalizarCompra()">Finalizar compra</button>
+
+  <section id="educativo" class="seccion">
+  <h2>Contenido Educativo y de Comunidad</h2>
+  <p>Explora blogs, recetas y consejos elaborados por los estudiantes de gastronomía de Duoc.</p>
+  
+  <article class="blog">
+    <h3>Receta: Torta de Tres Leches</h3>
+    <p>Una receta tradicional con un toque moderno, compartida por nuestros estudiantes de repostería.</p>
+    <a href="#">Leer más...</a>
+  </article>
+  
+  <article class="blog">
+    <h3>Consejos de Decoración</h3>
+    <p>Ideas prácticas para decorar tus tortas y postres en casa como un profesional.</p>
+    <a href="#">Leer más...</a>
+  </article>
+</section>
+
+<section id="info-extra" class="seccion">
+  <h2>Información Extra para el Usuario</h2>
+  
+  <div class="origen">
+    <h3>Origen de los Productos</h3>
+    <p>Nuestras recetas provienen de tradiciones familiares y herencias gastronómicas transmitidas de generación en generación.</p>
+  </div>
+
+  <div class="recomendaciones">
+    <h3>Recomendaciones Personalizadas</h3>
+    <button onclick="mostrarRecomendaciones()">Ver Mis Recomendaciones</button>
+    <ul id="listaRecomendaciones"></ul>
+  </div>
+</section>
+
+<section id="comunidad" class="seccion">
+  <h2>Impacto Comunitario</h2>
+  <p>Al comprar en nuestra pastelería, apoyas directamente a los estudiantes de gastronomía de Duoc y fomentas el desarrollo de la comunidad local.</p>
+  <blockquote>“Cada torta comprada es un granito de arena para impulsar el futuro de nuestros estudiantes.”</blockquote>
+</section>
 
   <section class="catalogo" id="catalogo">
     <div class="producto">
@@ -94,6 +150,17 @@
       <button type="submit">Registrarse</button>
     </form>
     <p id="beneficio"></p>
+  </section>
+
+    <section id="promociones" class="seccion">
+    <h2>Promoción de Productos</h2>
+    <p>¡Comparte nuestras tortas y promociones en tus redes sociales favoritas!</p>
+
+    <div class="social-buttons">
+      <button onclick="compartir('facebook')">Compartir en Facebook</button>
+      <button onclick="compartir('twitter')">Compartir en Twitter</button>
+      <button onclick="compartir('whatsapp')">Compartir en WhatsApp</button>
+    </div>
   </section>
 
   <footer id="contacto" class="text-center p-4">
